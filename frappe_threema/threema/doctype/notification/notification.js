@@ -1,6 +1,3 @@
-// Copyright (c) 2024, Centura AG and contributors
-// For license information, please see license.txt
-
 const originalSetupFieldnameSelect = frappe.notification.setup_fieldname_select;
 
 const isPhoneField = (df) => ['Phone', 'Mobile'].includes(df.options);

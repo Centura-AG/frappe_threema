@@ -1,12 +1,7 @@
-# Copyright (c) 2024, Centura AG and contributors
-# For license information, please see license.txt
-
 import frappe
 
 
 class ThreemaNotificationMixin:
-	"""Sends Notifications with the channel "Threema" through the Threema Gateway."""
-
 	def send_notification_by_channel(self, doc, context) -> None:
 		if self.channel == "Threema":
 			try:
