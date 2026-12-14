@@ -12,7 +12,6 @@ _PHONE_RE = re.compile(r"\+?\d{1,15}")
 _EMAIL_RE = re.compile(r"[\w.\-]+@[\w.\-]+\.\w+")
 
 
-@frappe.whitelist()
 def send_message(receiver_list: list[str] | str, msg: str, success_msg: bool = True) -> None:
 	"""Send `msg` to each receiver (Threema ID, phone number or email) and log the delivered ones."""
 	if isinstance(receiver_list, str):

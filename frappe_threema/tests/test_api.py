@@ -35,6 +35,9 @@ class ThreemaTestCase(IntegrationTestCase):
 
 
 class TestSendMessage(ThreemaTestCase):
+	def test_is_not_callable_over_http(self):
+		self.assertRaises(frappe.PermissionError, frappe.is_whitelisted, api.send_message)
+
 	def test_sends_to_identity_phone_and_email_and_logs(self):
 		api.send_message(
 			json.dumps(["ABCD1234", "+41 79 123-45-67", "max@example.com"]), "Hello", success_msg=False
